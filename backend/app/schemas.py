@@ -14,7 +14,6 @@ class UserResponse(UserBase):
     created_at: datetime
 
     class Config:
-        orm_mode = True
         from_attributes = True
 
 
@@ -42,7 +41,6 @@ class FlashcardResponse(FlashcardBase):
     created_at: datetime
 
     class Config:
-        orm_mode = True
         from_attributes = True
 
 
@@ -62,7 +60,6 @@ class DeckResponse(DeckBase):
     cards_count: Optional[int] = 0
 
     class Config:
-        orm_mode = True
         from_attributes = True
 
 
