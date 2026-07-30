@@ -1,436 +1,573 @@
-# 🌟 StudyFlow – AI-Powered Flashcard Learning Platform.
+<div align="center">
 
-**StudyFlow** is a modern, full-stack, AI-driven study companion and interactive flashcard platform. Designed around the principles of active recall, confidence rating, and personalized learning, StudyFlow utilizes an intelligent AI engine to generate customized flashcards on any educational topic in seconds—eliminating manual note-taking overhead and keeping students engaged.
+  <img src="assets/logo.png" alt="StudyFlow Logo" width="120" height="120" />
+
+  # 🌟 StudyFlow – AI-Powered Flashcard Learning Platform
+
+  **Master Any Subject 10x Faster with Level-Calibrated AI Flashcards & Active Recall**
+
+  [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+  [![FastAPI](https://img.shields.io/badge/FastAPI-0.100%2B-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+  [![React](https://img.shields.io/badge/React-19.0-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+  [![Vite](https://img.shields.io/badge/Vite-6.0-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+  [![SQLite](https://img.shields.io/badge/SQLite-3.0-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+  [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
+  [![Status](https://img.shields.io/badge/Status-Active%20%2F%20Maintained-brightgreen?style=for-the-badge)](#)
+  [![Stars](https://img.shields.io/github/stars/Rishikanuli/StudyFlow-AI-Powered-Flashcard-Learning-Platform?style=for-the-badge&logo=github)](https://github.com/Rishikanuli/StudyFlow-AI-Powered-Flashcard-Learning-Platform/stargazers)
+  [![Forks](https://img.shields.io/github/forks/Rishikanuli/StudyFlow-AI-Powered-Flashcard-Learning-Platform?style=for-the-badge&logo=github)](https://github.com/Rishikanuli/StudyFlow-AI-Powered-Flashcard-Learning-Platform/network/members)
+
+</div>
 
 ---
 
-# 📸 Application Screenshots
+## 🖼️ Hero Banner
 
-## 🏠 Home Page
+<div align="center">
+  <img src="assets/banner.png" alt="StudyFlow Hero Banner" width="100%" />
+</div>
 
+---
+
+## 📑 Table of Contents
+
+- [1. Project Overview](#1-project-overview)
+- [2. Key Features](#2-key-features)
+- [3. Screenshots & UI Demonstration](#3-screenshots--ui-demonstration)
+- [4. Folder Structure](#4-folder-structure)
+- [5. System Architecture](#5-system-architecture)
+- [6. Workflow Diagram](#6-workflow-diagram)
+- [7. Database Design (ER Diagram)](#7-database-design-er-diagram)
+- [8. Installation & Setup Guide](#8-installation--setup-guide)
+- [9. Environment Variables](#9-environment-variables)
+- [10. API Endpoints Documentation](#10-api-endpoints-documentation)
+- [11. Technology Stack](#11-technology-stack)
+- [12. Security Architecture](#12-security-architecture)
+- [13. Performance Highlights](#13-performance-highlights)
+- [14. Future Improvements](#14-future-improvements)
+- [15. Contributing Guidelines](#15-contributing-guidelines)
+- [16. License](#16-license)
+- [17. Author & Contact](#17-author--contact)
+- [18. Support & Star Section](#18-support--star-section)
+
+---
+
+## 1. Project Overview
+
+### 💡 Why StudyFlow Was Built
+Traditional learning methods often rely on passive re-reading, which results in poor long-term memory retention. While flashcards are scientifically proven to enhance learning via **active recall**, manually writing flashcards is extremely time-consuming and tedious.
+
+**StudyFlow** bridges this gap by merging state-of-the-art Generative AI with intuitive card management. It empowers learners to turn complex subjects into syllabus-aligned, level-calibrated flashcards in seconds.
+
+### ❓ Problem Statement
+- **Time-Consuming Card Creation:** Students spend hours typing or writing flashcards instead of actively studying.
+- **One-Size-Fits-All Explanations:** Traditional tools lack the ability to adapt study materials to different educational levels (e.g., simplified explanations for beginners vs. technical depth for professionals).
+- **Repetitive Content:** Duplicate questions clutter study sets, leading to inefficient review sessions.
+- **Fragmented User Experience:** Existing study apps often lack clean authentication, progress tracking, and intuitive feedback loops in a unified interface.
+
+### ✅ The StudyFlow Solution
+StudyFlow provides a unified, full-stack, AI-powered ecosystem where users can:
+1. **Generate Custom Decks instantly** on any academic or technical topic using LLM integrations (Google Gemini API / Pollinations AI).
+2. **Calibrate Complexity Levels** dynamically tailored to **School Kid**, **Undergraduate**, or **Working Professional** standards.
+3. **Prevent Duplicate Questions** using an automated deduplication engine that compares new prompts against stored cards.
+4. **Practice Active Recall** using an interactive 3D card study room with real-time confidence scoring (**Easy**, **Medium**, **Hard**).
+5. **Manage Decks Securely** with JWT-protected user sessions and SQLite database persistence.
+
+### 🎯 Target Users
+- 🎓 **Students (K-12 & University):** Prepare for exams, quizzes, and board tests faster.
+- 💻 **Software Engineers & Tech Professionals:** Master technical concepts, API docs, system design, and interview prep.
+- 🔬 **Researchers & Self-Learners:** Quickly digest new domain topics into bite-sized, reviewable cards.
+- 🏫 **Educators & Tutors:** Generate supplementary review materials for students in seconds.
+
+---
+
+## 2. Key Features
+
+| Feature | Description | Icon |
+| :--- | :--- | :---: |
+| **AI Flashcard Generation** | Generates syllabus-aligned flashcards automatically using LLM prompts. | 🤖 |
+| **Level-Calibrated Output** | Tailors depth for **School Kid**, **Undergraduate**, or **Working Professional**. | 🎓 |
+| **JWT Authentication** | Secure user registration and login powered by PyJWT & OAuth2 Bearer tokens. | 🔒 |
+| **Deck Management** | Full CRUD operations to create, organize, filter, and delete study decks. | 📚 |
+| **Interactive Study Mode** | Fluid 3D card flipping with active recall confidence rating indicators. | 🧠 |
+| **Deduplication Engine** | Filters out previously generated cards to eliminate redundant questions. | 🔄 |
+| **Progress & Session Analytics** | Real-time calculation of studied percentages and confidence distributions. | 📊 |
+| **FastAPI REST Backend** | High-performance asynchronous Python API with automatic OpenAPI Swagger docs. | ⚡ |
+| **Responsive Glassmorphism UI** | Modern Slate & Emerald CSS design system built with React & Lucide icons. | 📱 |
+| **Lightweight Persistence** | Reliable SQLite database management using SQLAlchemy ORM. | 🗄️ |
+
+---
+
+## 3. Screenshots & UI Demonstration
+
+### 🏠 Home Page
 ![Home Page](screenshots/home.png)
-
-The landing page introduces the AI-Powered Medical Diagnosis System, highlighting its purpose, key features, and navigation.
-
----
-
-## 🩺 Disease Prediction
-
-![Prediction Page](screenshots/prediction-page.png)
-
-Users enter symptoms and medical details to generate an AI-powered disease prediction.
+*Landing page introducing StudyFlow's capabilities, core value proposition, and quick navigation routes.*
 
 ---
 
-## 📊 Prediction Result
-
-![Prediction Result](screenshots/prediction-result.png)
-
-Displays the predicted disease, confidence score, possible causes, recommendations, and next steps.
+### 🔑 Login Page
+![Login](screenshots/login.png)
+*Secure user authentication portal with JWT bearer token generation and form validation.*
 
 ---
 
-## 📈 Overall Dashboard
-
-![Dashboard](screenshots/overall-dashboard.png)
-
-Provides an overview of predictions, statistics, and system information.
+### 📝 Register Page
+![Register](screenshots/register.png)
+*User signup form with instant client-side password validation and account creation.*
 
 ---
 
-## 📜 Prediction History
-
-![History](screenshots/history.png)
-
-Displays previously generated diagnoses for easy reference.
+### 📈 User Dashboard
+![Dashboard](screenshots/dashboard.png)
+*Central hub showing active study decks, total card counts, search filters, and progress statistics.*
 
 ---
 
-## ℹ️ About the Project
-
-![About](screenshots/about.png)
-
-Information about the project, technologies used, and objectives.
+### 🤖 AI Flashcard Generator
+![AI Flashcard Generator](screenshots/ai-generator.png)
+*Modal interface to input topic prompts, specify target card count, and set educational level calibration.*
 
 ---
 
-## ✅ Do's and ❌ Don'ts
-
-![Do's and Don'ts](screenshots/do-and-donts.png)
-
-Guidelines for using the application responsibly and understanding its limitations.
+### 📚 Deck Details
+![Deck Details](screenshots/deck-details.png)
+*Overview of cards within a selected deck, enabling manual card additions, editing, and deletion.*
 
 ---
 
-## 🔄 System Workflow
-
-![Workflow](screenshots/workflow.png)
-
-Illustrates the complete flow:
-User Input → Data Validation → ML Model → Disease Prediction → Results & Recommendations
+### 🧠 Interactive Study Mode
+![Study Mode](screenshots/study-mode.png)
+*3D flip-card study room featuring active recall confidence buttons (Easy, Medium, Hard) and progress bars.*
 
 ---
 
-
-## ✨ Features
-
-- 📂 **Deck Management:** Create, view, filter, and delete custom study decks.
-- 🤖 **AI Flashcard Generator:** Instantly generate syllabus-aligned flashcards on any topic (e.g., JavaScript, History, Python, Quantum Computing) via Pollinations AI LLM integration.
-- 🎓 **Level-Calibrated Card Creation:** Tailor AI output to target student levels:
-  - **School Kid:** Simple, engaging definitions and fundamental concepts.
-  - **Undergraduate:** Academically rigorous details, syntax, and key explanations.
-  - **Working Professional:** Real-world applications, trade-offs, and advanced logic scenarios.
-- 🧠 **Active Recall & Spaced Reviewing:** Rate cards using interactive confidence indicators (🟢 Easy, 🔵 Medium, 🔴 Hard).
-- 🔄 **Deduplication Engine:** Automatically screens newly generated cards against the user's existing database to ensure zero duplicate questions.
-- 📊 **Dynamic Progress & Session Reset:** Track studied card percentages live, with single-click session resets to start fresh anytime.
-- 🛡️ **JWT Authentication:** Secure user signup, login, and session persistence powered by OAuth2 Bearer tokens and bcrypt password hashing.
+### 📱 Responsive Mobile View
+![Mobile View](screenshots/mobile-view.png)
+*Optimized mobile-friendly design ensuring seamless study sessions on phones and tablets.*
 
 ---
 
-## 🛠️ Tech Stack
-
-### Frontend
-- **Framework:** React (v19) + Vite
-- **Routing:** React Router DOM (v7)
-- **Icons:** Lucide React
-- **Styling:** Vanilla CSS (Modern Slate & Emerald Design System, Glassmorphic UI)
-
-### Backend
-- **Framework:** FastAPI (Python 3.9+)
-- **ASGI Server:** Uvicorn
-- **ORM:** SQLAlchemy (v2.0+)
-- **Validation:** Pydantic (v2.0+)
-- **Security:** PyJWT, Passlib with Bcrypt
-
-### Machine Learning / AI
-- **LLM Engine:** Pollinations AI LLM API (`https://text.pollinations.ai`)
-- **Fallback Engine:** Custom Rule-Based Generator with Template Interpolation & Regex JSON Parser
-
-### Database
-- **Database:** SQLite (with automatic schema inspection & dynamic migrations)
-
-### Tools
-- **Build Tool:** Vite
-- **Package Managers:** npm, pip
-- **Linting:** ESLint
+### 🗄️ Database Schema Diagram
+![Database Schema](screenshots/database-schema.png)
+*Visual relational schema showing primary keys, foreign key constraints, and cascade delete rules.*
 
 ---
 
-## 🏗️ Project Architecture
+### 📑 OpenAPI Swagger Documentation
+![Swagger API Docs](screenshots/swagger.png)
+*Interactive FastAPI Swagger UI available at `/docs` for testing REST API endpoints.*
+
+---
+
+## 4. Folder Structure
 
 ```
-┌─────────────────────────────────────────────────────────┐
-│                      Client Layer                       │
-│           React 19 SPA (Vite) + Lucide React            │
-└────────────────────────────┬────────────────────────────┘
-                             │
-                             ▼ REST API (HTTP / JSON + JWT Bearer)
-┌─────────────────────────────────────────────────────────┐
-│                      Server Layer                       │
-│                FastAPI REST Controllers                 │
-│         (/api/auth, /api/decks, /api/cards, /api/ai)   │
-└──────────────┬────────────────────────────┬─────────────┘
-               │                            │
-               ▼ SQLAlchemy ORM             ▼ HTTP GET (JSON)
-┌──────────────────────────────┐ ┌─────────────────────────┐
-│       Database Layer         │ │     AI Model Layer      │
-│      SQLite Database         │ │ Pollinations AI LLM     │
-│ (users, decks, flashcards)   │ │  + Fallback Rule Engine │
-└──────────────────────────────┘ └─────────────────────────┘
-```
-
----
-
-## 🔄 Workflow
-
-```
-User
-  ↓
-Register / Login Page
-  ↓
-JWT Authentication Token Issued
-  ↓
-Dashboard (View Active Decks & Progress)
-  ↓
-Create Deck (Manual OR AI Generation)
-  ↓
-Input AI Prompt & Target Level (School / Undergrad / Professional)
-  ↓
-Backend FastAPI AI Router Called
-  ↓
-Deduplication Check Against Database
-  ↓
-Pollinations AI Engine Request / Fallback Generator Triggered
-  ↓
-Generated Flashcards Saved to Database
-  ↓
-Enter Interactive Study Room
-  ↓
-Flip Card to Reveal Answer
-  ↓
-Rate Recall Confidence (Easy / Medium / Hard)
-  ↓
-Submit Confirmation Modal
-  ↓
-Review Session Analytics & Summary
-```
-
----
-
-## ⚙️ How It Works
-
-1. **Authentication:** The user logs in or registers. FastAPI verifies credentials using Bcrypt and issues a JWT token.
-2. **AI Flashcard Generation:** When a user requests cards on a subject:
-   - FastAPI gathers existing card prompts for that user to prevent duplicate questions.
-   - A structured prompt containing constraints, target level, and JSON formatting instructions is sent to the **Pollinations AI API**.
-   - If the external API times out or fails, the backend seamlessly switches to an internal **Rule-Based Fallback Generator** without interrupting the user experience.
-3. **Storage:** Standardized card objects (`front`, `back`, `difficulty`) are stored in SQLite via SQLAlchemy.
-4. **Study & Recall Loop:** In the frontend study room:
-   - Cards are displayed as 3D flip-cards.
-   - Users view the question, flip to read the answer, and mark their recall level (`easy`, `medium`, or `hard`).
-   - Active recall states and studied metrics update dynamically, providing instant visual feedback.
-
----
-
-## 📂 Folder Structure
-
-```
-AI-Powered Flashcard/
+StudyFlow/
 │
 ├── backend/
 │   ├── app/
 │   │   ├── __init__.py
-│   │   ├── auth.py              # Password hashing & JWT helpers
-│   │   ├── config.py            # Environment configuration
+│   │   ├── auth.py              # JWT encoding, decoding, & password hashing (Bcrypt)
+│   │   ├── config.py            # Pydantic Settings & environment variables loader
 │   │   ├── crud.py              # SQLAlchemy database query operations
-│   │   ├── database.py          # Database session setup & engine creation
-│   │   ├── main.py              # FastAPI application entry point & CORS
-│   │   ├── models.py            # SQLAlchemy database models (User, Deck, Flashcard)
-│   │   ├── schemas.py           # Pydantic data validation schemas
+│   │   ├── database.py          # SQLite engine configuration & SessionLocal binder
+│   │   ├── main.py              # FastAPI app initialization, middleware, & CORS setup
+│   │   ├── models.py            # SQLAlchemy ORM database models (User, Deck, Flashcard)
+│   │   ├── schemas.py           # Pydantic schemas for request validation & responses
 │   │   └── routers/
-│   │       ├── ai.py            # AI card generation router & fallback engine
-│   │       ├── auth.py          # Signup, login, & user info endpoints
-│   │       ├── cards.py         # Flashcard CRUD & review endpoints
-│   │       └── decks.py         # Deck CRUD endpoints
+│   │       ├── __init__.py
+│   │       ├── ai.py            # LLM API integration & fallback rule engine
+│   │       ├── auth.py          # /api/auth endpoints (register, login, me)
+│   │       ├── cards.py         # /api/cards endpoints (CRUD for flashcards)
+│   │       └── decks.py         # /api/decks endpoints (CRUD for study decks)
+│   ├── .env.example             # Template for backend environment variables
 │   ├── .gitignore
 │   ├── requirements.txt         # Python backend dependencies
-│   └── studyflow.db             # Local SQLite database
+│   └── studyflow.db             # Local SQLite database instance
 │
 ├── frontend/
-│   ├── public/                  # Static assets & favicon
+│   ├── public/
 │   ├── src/
-│   │   ├── assets/              # App images and logos
-│   │   ├── context/
-│   │   │   └── AuthContext.jsx  # React Context for authentication state
+│   │   ├── assets/              # Logos, graphic icons, and media files
+│   │   ├── context/             # React Context for global Auth state
 │   │   ├── pages/
-│   │   │   ├── Dashboard.jsx    # Decks overview & AI modal
-│   │   │   ├── DeckDetails.jsx  # Deck view & card list
-│   │   │   ├── Login.jsx        # Login page
-│   │   │   ├── Register.jsx     # Registration page
-│   │   │   └── StudyPage.jsx    # Interactive flashcard study room
-│   │   ├── services/
-│   │   │   └── api.js           # Axios API client wrapper
-│   │   ├── App.css              # Custom component styles
-│   │   ├── App.jsx              # Main App router & Protected Routes
-│   │   ├── index.css            # Design system tokens & global styling
-│   │   └── main.jsx             # React entry point
-│   ├── index.html
-│   ├── package.json             # Frontend dependencies & scripts
+│   │   │   ├── Dashboard.jsx    # User deck list & stats overview page
+│   │   │   ├── DeckDetails.jsx  # Detailed card management page
+│   │   │   ├── Login.jsx        # Login authentication view
+│   │   │   ├── Register.jsx     # Registration view
+│   │   │   └── StudyPage.jsx    # 3D interactive study room & recall rating
+│   │   ├── services/            # Axios / Fetch API service modules
+│   │   ├── App.css              # Application layout & glassmorphic component styles
+│   │   ├── App.jsx              # Main routing hub (React Router DOM)
+│   │   ├── index.css            # Global CSS variables, reset, & theme tokens
+│   │   └── main.jsx             # React DOM entry point
+│   ├── .env.example             # Template for frontend environment variables
+│   ├── .gitignore
+│   ├── index.html               # Entry HTML template
+│   ├── package.json             # NPM dependencies and scripts
 │   └── vite.config.js           # Vite development server configuration
 │
-├── screenshots/                 # Application preview screenshots
-├── .gitignore                   # Master repository gitignore
+├── assets/
+│   ├── logo.png                 # Project logo graphic
+│   └── banner.png               # Project hero banner graphic
+├── screenshots/                 # Application screenshots for README presentation
+│   ├── home.png
+│   ├── login.png
+│   ├── register.png
+│   ├── dashboard.png
+│   ├── ai-generator.png
+│   ├── deck-details.png
+│   ├── study-mode.png
+│   ├── mobile-view.png
+│   ├── database-schema.png
+│   └── swagger.png
+├── .gitignore                   # Workspace Git ignore configuration
+├── LICENSE                      # MIT License file
 └── README.md                    # Project documentation
 ```
 
 ---
 
-## 🚀 Installation & Setup
+## 5. System Architecture
 
-### Prerequisites
-- **Node.js** (v18.0 or higher)
-- **Python** (v3.9 or higher)
+```mermaid
+flowchart TD
+    subgraph Client ["Client Layer (Frontend)"]
+        UI["React 19 SPA (Vite)"]
+        Context["Auth Context & LocalStorage"]
+        Components["Study Room / Dashboard Components"]
+    end
 
-### 1. Clone the Repository
-```bash
-git clone https://github.com/your-username/AI-Powered-Flashcard.git
-cd AI-Powered-Flashcard
+    subgraph Gateway ["API Layer (FastAPI Backend)"]
+        Router["FastAPI Router / Controllers"]
+        AuthMiddleware["OAuth2 Bearer & JWT Validator"]
+        Pydantic["Pydantic Data Validation"]
+    end
+
+    subgraph Data ["Persistence Layer"]
+        ORM["SQLAlchemy 2.0 ORM"]
+        DB[(SQLite Database - studyflow.db)]
+    end
+
+    subgraph External ["AI Integration Layer"]
+        GeminiAPI["Google Gemini API / LLM Service"]
+        RuleEngine["Internal Fallback Rule Engine"]
+    end
+
+    UI -->|HTTP Requests + Bearer Token| Router
+    Router --> AuthMiddleware
+    AuthMiddleware --> Pydantic
+    Pydantic --> ORM
+    ORM --> DB
+
+    Router -->|Prompt & Target Level| GeminiAPI
+    GeminiAPI -- Failure / Fallback --> RuleEngine
+    GeminiAPI -->|Structured JSON Cards| Router
+    RuleEngine -->|Fallback Cards| Router
 ```
 
-### 2. Set Up the Backend
+---
+
+## 6. Workflow Diagram
+
+```mermaid
+flowchart LR
+    A[User Registration] --> B[User Login]
+    B --> C[Receive JWT Token]
+    C --> D[Access User Dashboard]
+    D --> E{Create Deck}
+    E -->|Manual Entry| F[Add Single Flashcard]
+    E -->|AI Generation| G[Submit Subject Prompt & Target Level]
+    G --> H[FastAPI Deduplication Check]
+    H --> I[LLM / Gemini Flashcard Engine]
+    I --> J[Save Generated Cards to SQLite]
+    F --> K[Launch Interactive Study Mode]
+    J --> K
+    K --> L[Flip 3D Card & Test Recall]
+    L --> M[Rate Confidence: Easy / Medium / Hard]
+    M --> N[Update Progress & Session Analytics]
+```
+
+---
+
+## 7. Database Design (ER Diagram)
+
+```mermaid
+erDiagram
+    USERS ||--o{ DECKS : "creates & owns"
+    DECKS ||--o{ FLASHCARDS : "contains"
+
+    USERS {
+        int id PK "Primary Key"
+        string email UK "Unique Email Address"
+        string hashed_password "Bcrypt Password Hash"
+        datetime created_at "Account Creation Timestamp"
+    }
+
+    DECKS {
+        int id PK "Primary Key"
+        string title "Deck Name"
+        string description "Optional Deck Context"
+        int user_id FK "Foreign Key to USERS.id"
+        datetime created_at "Deck Creation Timestamp"
+    }
+
+    FLASHCARDS {
+        int id PK "Primary Key"
+        string front "Question / Prompt Side"
+        string back "Answer / Definition Side"
+        string difficulty "Difficulty Rating (easy, medium, hard)"
+        int deck_id FK "Foreign Key to DECKS.id"
+        datetime created_at "Card Creation Timestamp"
+    }
+```
+
+---
+
+## 8. Installation & Setup Guide
+
+### 📋 Prerequisites
+Ensure you have the following software installed on your development machine:
+- **Python:** Version `3.9` or higher ([Download Python](https://www.python.org/downloads/))
+- **Node.js:** Version `18.0` or higher ([Download Node.js](https://nodejs.org/))
+- **Git:** ([Download Git](https://git-scm.com/))
+
+---
+
+### 🔧 1. Clone the Repository
 ```bash
+git clone https://github.com/Rishikanuli/StudyFlow-AI-Powered-Flashcard-Learning-Platform.git
+cd StudyFlow-AI-Powered-Flashcard-Learning-Platform
+```
+
+---
+
+### 🐍 2. Backend Setup (FastAPI & Python)
+
+```bash
+# Navigate to backend directory
 cd backend
 
 # Create a virtual environment
 python -m venv .venv
 
 # Activate the virtual environment
-# On Windows:
-.venv\Scripts\activate
+# On Windows (PowerShell):
+.venv\Scripts\Activate.ps1
 # On macOS/Linux:
 source .venv/bin/activate
 
-# Install Python dependencies
+# Install required backend dependencies
 pip install -r requirements.txt
 
-# Start the FastAPI development server
+# Create environment configuration file
+cp .env.example .env
+
+# Run the FastAPI server with live reload
 uvicorn app.main:app --reload --port 8000
 ```
-> The API server will run at `http://localhost:8000`. API documentation is available at `http://localhost:8000/docs`.
+> 💡 Backend server will start at: `http://localhost:8000`  
+> 📑 Swagger API Documentation will be available at: `http://localhost:8000/docs`
 
-### 3. Set Up the Frontend
+---
+
+### ⚛️ 3. Frontend Setup (React & Vite)
+
 Open a new terminal window:
+
 ```bash
+# Navigate to frontend directory
 cd frontend
 
-# Install Node dependencies
+# Install Node modules
 npm install
+
+# Create frontend environment configuration file
+cp .env.example .env
 
 # Start the Vite development server
 npm run dev
 ```
-> The application UI will be accessible at `http://localhost:5173`.
+> 🚀 Frontend application will start at: `http://localhost:5173`
 
 ---
 
-## 📡 API Endpoints
+## 9. Environment Variables
 
-### 🔐 Authentication (`/api/auth`)
-| Method | Endpoint | Description | Auth Required |
-|---|---|---|:---:|
-| `POST` | `/api/auth/register` | Create a new user account | ❌ |
-| `POST` | `/api/auth/login` | Authenticate user & return JWT token | ❌ |
-| `GET` | `/api/auth/me` | Fetch currently logged-in user profile | ✅ |
+### Backend Environment Configuration (`backend/.env`)
 
-### 📂 Decks (`/api/decks`)
-| Method | Endpoint | Description | Auth Required |
-|---|---|---|:---:|
-| `GET` | `/api/decks` | Get all decks owned by current user | ✅ |
-| `POST` | `/api/decks` | Create a new flashcard deck | ✅ |
-| `DELETE` | `/api/decks/{deck_id}` | Delete a specific deck and all its cards | ✅ |
+```ini
+# Application Configuration
+PROJECT_NAME="StudyFlow AI"
 
-### 🎴 Flashcards (`/api/cards` & `/api/decks/{deck_id}/cards`)
-| Method | Endpoint | Description | Auth Required |
-|---|---|---|:---:|
-| `GET` | `/api/decks/{deck_id}/cards` | Retrieve all cards in a deck | ✅ |
-| `POST` | `/api/decks/{deck_id}/cards` | Manually add a new card to a deck | ✅ |
-| `DELETE` | `/api/cards/{card_id}` | Delete a specific flashcard | ✅ |
-| `POST` | `/api/cards/{card_id}/review` | Submit study recall rating for a card | ✅ |
+# Database Connection URL (SQLite)
+DATABASE_URL="sqlite:///./studyflow.db"
 
-### 🤖 AI Generation (`/api/decks/{deck_id}/generate-ai` & `/generate`)
-| Method | Endpoint | Description | Auth Required |
-|---|---|---|:---:|
-| `POST` | `/api/decks/{deck_id}/generate-ai` | Generate AI cards and save directly to a deck | ✅ |
-| `POST` | `/generate` | Generate standalone preview cards (in-memory) | ❌ |
+# Security & JWT Token Settings
+SECRET_KEY="your-super-secret-jwt-key-replace-in-production"
+ALGORITHM="HS256"
+ACCESS_TOKEN_EXPIRE_MINUTES=1440
 
----
+# AI Engine Credentials (Optional: Defaults to internal fallback engine if omitted)
+GEMINI_API_KEY="your_google_gemini_api_key_here"
 
-## 🤖 Machine Learning & AI Generation Engine
-
-### Data & Generation Source
-- **Primary Source:** Real-time generation powered by the Pollinations AI LLM engine.
-- **Fallback Engine:** Template-based generation pool pre-configured for programming (JavaScript, Python, React, HTML) and adaptable generic topic cards.
-
-### Preprocessing & Input Sanitization
-- Prompt strings are trimmed and sanitized.
-- Academic target levels (`school_kid`, `undergraduate`, `professional`) are expanded into detailed prompt instructions.
-- User's database is queried for pre-existing questions to enforce strict deduplication.
-
-### Generation & Parsing Pipeline
-
-```
-User Input (Topic, Count, Level)
-              ↓
-  Query User's Database for Existing Question Fronts
-              ↓
-  Construct Strict JSON-Enforced Prompt
-              ↓
-  Request Pollinations AI LLM API (6s Timeout Limit)
-              ↓
-  ┌───────────────────────────┴───────────────────────────┐
-  ▼ Success                                               ▼ Timeout / Error
-  Parse Raw JSON / Regex Extractor                        Trigger Local Fallback Generator
-  ↓                                                       ↓
-  Deduplicate against database                            Interpolate template parameters
-  ↓                                                       ↓
-  Save New Cards to Database                              Save New Cards to Database
+# CORS Configuration
+CORS_ORIGINS=["http://localhost:5173", "http://127.0.0.1:5173"]
 ```
 
-### Evaluation & Reliability Metrics
-- **Response Safety:** 6-second HTTP request timeout ensures application responsiveness.
-- **Output Integrity:** Dynamic multi-stage JSON parser (handles markdown fences, JSON array objects, and single-quoted Python representations).
-- **Deduplication Rate:** 100% deduplication guaranteed against existing user cards.
+### Frontend Environment Configuration (`frontend/.env`)
+
+```ini
+# FastAPI Backend Server Base URL
+VITE_API_URL="http://localhost:8000"
+```
 
 ---
 
-## 📖 Usage Guide
+## 10. API Endpoints Documentation
 
-1. **Sign Up:** Register an account at `http://localhost:5173/register`.
-2. **Create a Deck:**
-   - On the Dashboard, click **Create New Deck** or **Generate with AI**.
-   - Input your desired topic (e.g. *Data Structures*, *Cell Biology*, or *World War II*).
-   - Select your target learning level (**Beginner**, **Intermediate**, or **Advanced**).
-   - Click **Generate Flashcards**.
-3. **Study Cards:**
-   - Click **Start Study Session** on any deck.
-   - Click on the flashcard to flip it and reveal the answer.
-   - Select your confidence rating (**Easy**, **Medium**, or **Hard**).
-4. **Track Progress:**
-   - View your real-time completion percentage.
-   - Click **Complete Session** to view your study summary or click **Reset Progress** to practice again.
+### 🔒 Authentication (`/api/auth`)
+
+| HTTP Method | Endpoint | Auth Required | Description |
+| :--- | :--- | :---: | :--- |
+| `POST` | `/api/auth/register` | ❌ No | Register a new user with email and password. |
+| `POST` | `/api/auth/login` | ❌ No | Authenticate user and return JWT Access Token. |
+| `GET` | `/api/auth/me` | ✅ Yes | Fetch user details for current authenticated session. |
 
 ---
 
-## ✅ Do's
+### 📚 Deck Management (`/api/decks`)
 
-✔ **Do** provide specific, clear topics for AI generation for higher-quality flashcards.  
-✔ **Do** use confidence ratings honestly to reinforce spaced recall.  
-✔ **Do** use the application as a supplementary active-recall learning tool.  
-✔ **Do** reset study sessions when preparing for a fresh revision cycle.
-
----
-
-## ❌ Don'ts
-
-✘ **Do not** use extremely long or nonsensical strings as AI generation prompts.  
-✘ **Do not** share your secret JWT keys in public repositories.  
-✘ **Do not** rely solely on generated flashcards without verifying specialized academic sources.  
-✘ **Do not** commit your SQLite database file (`studyflow.db`) to version control.
+| HTTP Method | Endpoint | Auth Required | Description |
+| :--- | :--- | :---: | :--- |
+| `GET` | `/api/decks/` | ✅ Yes | Retrieve all study decks created by authenticated user. |
+| `POST` | `/api/decks/` | ✅ Yes | Create a new study deck with title and description. |
+| `GET` | `/api/decks/{deck_id}` | ✅ Yes | Retrieve details for a specific deck owned by user. |
+| `DELETE` | `/api/decks/{deck_id}` | ✅ Yes | Delete a deck and all associated flashcards (Cascade). |
 
 ---
 
-## ⚠️ Limitations
+### 🎴 Flashcard Operations (`/api/cards`)
 
-- **Free LLM Rate Limits:** The public Pollinations AI endpoint may occasionally experience high traffic, in which case StudyFlow seamlessly switches to the local fallback engine.
-- **SQLite Concurrency:** SQLite is ideal for development and single-user instances. For high-concurrency production workloads, PostgreSQL is recommended.
-
----
-
-## 🔮 Future Enhancements
-
-- 📈 **Interactive Learning Analytics:** Charts (using Recharts or Chart.js) tracking mastery curves over 30 days.
-- 🌐 **Multi-Language Support:** Generate flashcards in multiple languages.
-- 📄 **Export & Import:** Support for exporting decks to PDF and CSV formats.
-- 🔁 **Anki / SM-2 Spaced Repetition Algorithm:** Schedule card reviews based on user performance.
-- 📱 **Mobile Companion App:** Build a mobile interface using React Native or Capacitor.
-- 🔒 **OAuth2 Social Sign-In:** Google & GitHub single sign-on integration.
+| HTTP Method | Endpoint | Auth Required | Description |
+| :--- | :--- | :---: | :--- |
+| `GET` | `/api/decks/{deck_id}/cards` | ✅ Yes | Fetch all flashcards in a specific deck. |
+| `POST` | `/api/decks/{deck_id}/cards` | ✅ Yes | Manually create a new flashcard in a deck. |
+| `PUT` | `/api/cards/{card_id}` | ✅ Yes | Update question, answer, or difficulty of a card. |
+| `DELETE` | `/api/cards/{card_id}` | ✅ Yes | Remove a single flashcard from a deck. |
 
 ---
 
-## 🤝 Contributing
+### 🤖 AI Generation (`/api/decks` & `/generate`)
 
-Contributions are welcome! Please follow these steps:
-
-1. Fork the repository.
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`).
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`).
-4. Push to the branch (`git push origin feature/AmazingFeature`).
-5. Open a Pull Request.
+| HTTP Method | Endpoint | Auth Required | Description |
+| :--- | :--- | :---: | :--- |
+| `POST` | `/api/decks/{deck_id}/generate-ai` | ✅ Yes | Generate & attach AI flashcards directly to a deck. |
+| `POST` | `/api/decks/generate-ai-deck` | ✅ Yes | Create a new deck and populate it with AI flashcards. |
+| `POST` | `/generate` | ❌ No | Public endpoint to generate standalone flashcard JSONs. |
 
 ---
 
-## 📜 License
+## 11. Technology Stack
 
-Distributed under the **MIT License**. See `LICENSE` for more information.
+| Category | Technology | Version | Purpose |
+| :--- | :--- | :--- | :--- |
+| **Frontend Framework** | React.js | `^19.0.0` | UI Component library for building reactive single-page applications. |
+| **Build System** | Vite | `^6.0.0` | Next-generation frontend tooling and fast HMR server. |
+| **Styling** | Vanilla CSS | CSS3 | Custom Glassmorphism design system, responsive grids, and animations. |
+| **Iconography** | Lucide React | `^0.470.0` | Modern, lightweight icon suite for user interfaces. |
+| **Backend Framework** | FastAPI | `^0.110.0` | Asynchronous, high-performance Python web framework for REST APIs. |
+| **Web Server** | Uvicorn | `^0.28.0` | Lightning-fast ASGI server implementation for Python. |
+| **ORM Layer** | SQLAlchemy | `^2.0.0` | SQL toolkit and Object-Relational Mapper for database interactions. |
+| **Data Validation** | Pydantic | `^2.6.0` | Data parsing, schema definition, and type safety for FastAPI. |
+| **Database** | SQLite | `v3` | Lightweight, zero-configuration relational database engine. |
+| **Security** | PyJWT & Passlib | `^2.7.0` | Bearer token handling and Bcrypt password hashing algorithms. |
+| **AI LLM API** | Google Gemini API | REST / v1 | AI model engine for context-aware card generation. |
 
+---
 
+## 12. Security Architecture
+
+StudyFlow adheres to industry security standards to ensure user data isolation and session safety:
+
+1. **JWT Bearer Token Authentication:** Sessions are maintained using stateless JSON Web Tokens with configurable expiration (`ACCESS_TOKEN_EXPIRE_MINUTES`). Tokens are sent via the HTTP `Authorization: Bearer <token>` header.
+2. **Bcrypt Password Hashing:** User passwords are never stored in plain text. Passwords are salted and hashed using `passlib[bcrypt]` before database storage.
+3. **Protected Client Routes:** Frontend views (`/dashboard`, `/deck/:id`, `/study/:id`) check token validity before rendering, redirecting unauthenticated users to `/login`.
+4. **Data Isolation (User Scoping):** Backend database queries enforce strict user ID matching (`user_id == current_user.id`), preventing unauthorized access to other users' decks or flashcards.
+5. **CORS Security Middleware:** Explicit origins filtering prevents cross-site request forgery from untrusted external domains.
+6. **Automatic Input Validation:** Pydantic schemas enforce type safety, string constraints, and clean payload structure before execution.
+
+---
+
+## 13. Performance Highlights
+
+- ⚡ **Asynchronous API Execution:** Built on FastAPI and Uvicorn, handling concurrent API requests with minimal latency.
+- 🗂️ **Zero-Overhead Database Operations:** SQLite database connection pooling via SQLAlchemy ensures minimal memory usage and rapid read/write operations.
+- 🎨 **Minimal Bundle Footprint:** Built with native React 19 and custom Vanilla CSS, eliminating heavy UI library overhead for rapid initial load times.
+- 🔄 **Efficient Deduplication Algorithm:** Pre-filters generated card prompts against database indexes before insertion to ensure zero redundant processing.
+- ⚡ **Vite Hot Module Replacement:** Lightning-fast module updates during development.
+
+---
+
+## 14. Future Improvements
+
+- [ ] 🌙 **Dark / Light Mode Toggle:** Dynamic theme switcher using CSS custom properties.
+- [ ] 🧠 **Spaced Repetition System (SuperMemo SM-2 Algorithm):** Schedule card reviews automatically based on confidence scores.
+- [ ] 🔊 **Audio Flashcards (Text-to-Speech):** Pronunciation assistance for foreign language deck studying.
+- [ ] 📄 **Export & Import Support:** Export study decks to PDF, CSV, or Anki `.apkg` packages.
+- [ ] ☁️ **Cloud Database Migration:** Support for PostgreSQL / Supabase for large-scale enterprise deployments.
+- [ ] 📊 **Advanced Learning Analytics:** Interactive visual charts tracking daily study streaks, mastery rates, and review speed.
+- [ ] 🏆 **Gamification & Leaderboards:** Earn badges and points for daily study consistency.
+- [ ] 📱 **Progressive Web App (PWA):** Offline study support using Service Workers and IndexedDB.
+
+---
+
+## 15. Contributing Guidelines
+
+Contributions are welcome! If you'd like to improve StudyFlow, please follow these steps:
+
+1. **Fork the Repository:** Click the "Fork" button at the top right of this repository.
+2. **Create a Feature Branch:**
+   ```bash
+   git checkout -b feature/amazing-new-feature
+   ```
+3. **Commit your Changes:** Follow clean commit message conventions.
+   ```bash
+   git commit -m "feat: Add Spaced Repetition scheduling algorithm"
+   ```
+4. **Push to the Branch:**
+   ```bash
+   git push origin feature/amazing-new-feature
+   ```
+5. **Open a Pull Request:** Describe your changes clearly in the PR template.
+
+---
+
+## 16. License
+
+Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for more details.
+
+---
+
+## 17. Author & Contact
+
+**Developer Name** - *Senior Full-Stack Engineer & AI Enthusiast*
+
+- 🐙 **GitHub:** [@Rishikanuli](https://github.com/Rishikanuli)
+- 💼 **LinkedIn:** [Connect on LinkedIn](https://linkedin.com)
+- 🌐 **Portfolio:** [Visit Portfolio](https://portfolio-website.com)
+- ✉️ **Email:** [contact@studyflow.dev](mailto:contact@studyflow.dev)
+
+---
+
+## 18. Support & Star Section
+
+If you found **StudyFlow** useful or inspiring, please give this repository a ⭐ **Star**! Your support helps make open-source software better.
+
+<div align="center">
+
+  ### ⭐ Don't forget to star this repository! ⭐
+
+  [Back to Top ⬆️](#-studyflow--ai-powered-flashcard-learning-platform)
+
+</div>
