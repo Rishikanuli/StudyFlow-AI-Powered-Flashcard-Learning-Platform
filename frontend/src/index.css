@@ -1,0 +1,490 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* Color System - Premium Slate & Green Palette */
+  --bg-primary: #F3F4F6;        /* Light Gray background */
+  --bg-dark: #F3F4F6;           /* Backward-compat fallback */
+  --bg-card: #FFFFFF;           /* Pure white card base */
+  --bg-card-hover: #FFFFFF;
+  
+  --primary: #22C55E;           /* Vibrant Green */
+  --primary-glow: rgba(34, 197, 94, 0.08);
+  --secondary: #1E293B;         /* Slate */
+  --secondary-glow: rgba(30, 41, 59, 0.05);
+  
+  --color-mint: #22C55E;        /* Mapped to Green */
+  --color-coral: #1E293B;       /* Mapped to Slate */
+  --color-mint-glow: rgba(34, 197, 94, 0.05);
+  --color-coral-glow: rgba(30, 41, 59, 0.04);
+  
+  --text-primary: #1E293B;      /* Premium Slate dark for typography */
+  --text-secondary: #475569;    /* Mid-tone Slate-600 */
+  --text-muted: #94A3B8;        /* Muted Slate-400 */
+  
+  --border-color: #D1D5DB;      /* Visible grey border */
+  --border-focus: var(--primary);
+  
+  --danger: #EF4444;            /* Standard red for errors/danger */
+  --danger-glow: rgba(239, 68, 68, 0.08);
+  --success: #22C55E;           /* Green for success */
+  
+  --font-display: 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  
+  --transition-smooth: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --transition-fast: all 0.18s ease;
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.15);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Cards & Containers - Pure white base with soft but visible shadow */
+.glass {
+  background: #FFFFFF;
+  border: 1.5px solid #D1D5DB; /* Visible border */
+  border-radius: var(--radius-lg);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08); /* Soft but visible shadow */
+  transition: var(--transition-smooth);
+}
+
+.glass:hover {
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12); /* Hover shadow */
+}
+
+/* Interactive Cards (like Decks on Dashboard) matching Flashcards */
+.glass-hover {
+  border: 2px solid var(--primary) !important; /* Green border accent for important sections */
+  border-radius: 24px !important;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
+              box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
+              border-color 0.4s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+
+.glass-hover:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12) !important;
+}
+
+/* Stacked Deck Visual Effect (3D overlap card piles matching mockup) */
+.deck-card-stack {
+  position: relative;
+  background: #FFFFFF;
+  border: 1.5px solid #D1D5DB; /* Standard grey border instead of green */
+  border-radius: 24px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08); /* Soft but visible shadow */
+  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
+              box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Bottom Stack Layer fanning left-down */
+.deck-card-stack::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #FFFFFF;
+  border: 1.5px solid #D1D5DB; /* Grey border for separation */
+  border-radius: 24px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  transform: translate(-6px, 6px) rotate(-1.5deg);
+  z-index: -2;
+  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Middle Stack Layer fanning left-down */
+.deck-card-stack::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #FFFFFF;
+  border: 1.5px solid #D1D5DB; /* Grey border for separation */
+  border-radius: 24px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  transform: translate(-3px, 3px) rotate(-0.7deg);
+  z-index: -1;
+  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Interactive Cursor Hover Pop-Out Lift & Fan-Out Animation */
+.deck-card-stack:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12); /* Hover shadow */
+}
+
+.deck-card-stack:hover::before {
+  transform: translate(-12px, 12px) rotate(-3deg); /* Fan out bottom layer further */
+}
+
+.deck-card-stack:hover::after {
+  transform: translate(-6px, 6px) rotate(-1.5deg); /* Fan out middle layer further */
+}
+
+/* Icon square with soft green background */
+.deck-card-icon-container {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(34, 197, 94, 0.08); /* Mint green tint */
+  color: var(--primary); /* Vibrant green stack icon */
+  border-radius: 12px;
+  margin-bottom: 16px;
+  transition: transform 0.3s ease;
+}
+
+.deck-card-stack:hover .deck-card-icon-container {
+  transform: scale(1.08);
+}
+
+/* Faint dot coordinate patterns in corners matching mockup */
+.deck-corner-dots {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  opacity: 0.12;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.deck-card-stack:hover .deck-corner-dots {
+  opacity: 0.22;
+}
+
+.deck-corner-dots.top-left {
+  top: 12px;
+  left: 12px;
+  background-image: radial-gradient(var(--primary) 1.5px, transparent 1.5px);
+  background-size: 8px 8px;
+  mask-image: linear-gradient(135deg, black, transparent);
+  -webkit-mask-image: linear-gradient(135deg, black, transparent);
+}
+
+.deck-corner-dots.bottom-right {
+  bottom: 12px;
+  right: 12px;
+  background-image: radial-gradient(var(--primary) 1.5px, transparent 1.5px);
+  background-size: 8px 8px;
+  mask-image: linear-gradient(315deg, black, transparent);
+  -webkit-mask-image: linear-gradient(315deg, black, transparent);
+}
+
+/* Base UI Layout */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+
+/* Forms & Inputs */
+.form-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+label {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.input-field {
+  background: #ffffff;
+  border: 1.5px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: var(--transition-fast);
+}
+
+.input-field:focus {
+  border-color: var(--primary);
+  background: #ffffff;
+  box-shadow: 0 0 10px var(--primary-glow);
+}
+
+/* Buttons - Pill shaped with beautiful hover adjustments */
+.btn {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 12px 28px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: var(--transition-smooth);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(34, 197, 94, 0.2); /* Slight shadow for depth */
+}
+
+.btn-primary:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 16px rgba(34, 197, 94, 0.3);
+  background: #16a34a; /* standard Tailwind green-600 */
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: var(--secondary);
+  border: 1.5px solid #D1D5DB; /* Consistent grey borderline */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); /* Slight shadow for depth */
+}
+
+.btn-secondary:hover {
+  background: #f8fafc; /* standard light slate hover background */
+  color: var(--secondary);
+  border-color: #cbd5e1;
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.btn-accent {
+  background: var(--secondary); /* Slate */
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(30, 41, 59, 0.15);
+}
+
+.btn-accent:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 18px rgba(30, 41, 59, 0.25);
+  background: #0f172a; /* deeper slate-900 */
+}
+
+.btn-danger {
+  background: rgba(239, 68, 68, 0.05);
+  color: var(--danger);
+  border: 1.5px solid rgba(239, 68, 68, 0.15);
+}
+
+.btn-danger:hover {
+  background: var(--danger);
+  color: #ffffff;
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.15);
+  border-color: var(--danger);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.5s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+/* Flashcard 3D Flip System & Premium Mockup Styling */
+.flip-card-container {
+  perspective: 1000px;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  height: 350px;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Professional Cursor Hover Pop-Out Lift */
+.flip-card-container:hover {
+  transform: translateY(-8px) scale(1.02);
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card-container.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 48px 36px;
+  border-radius: 24px; /* Premium 24px rounded corners */
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08); /* Soft but visible shadow */
+  transition: var(--transition-smooth);
+  
+  /* Crisp permanent 2px solid Green border */
+  background: #FFFFFF;
+  border: 2px solid var(--primary);
+}
+
+.flip-card-container:hover .flip-card-front,
+.flip-card-container:hover .flip-card-back {
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12); /* Hover shadow */
+}
+
+.flip-card-front {
+  color: var(--text-primary);
+}
+
+.flip-card-back {
+  color: var(--text-primary);
+  transform: rotateY(180deg);
+}
+
+.card-content-text {
+  font-size: 1.55rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+/* Premium Top-Left Pill Badge */
+.card-badge {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  background: rgba(34, 197, 94, 0.08); /* Mint green tint */
+  color: #16A34A; /* Rich, dark green text */
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* Premium Top-Right Star Outline */
+.card-star {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  color: #94A3B8; /* Slate-400 */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-fast);
+}
+
+.card-star:hover {
+  color: #64748B;
+  transform: scale(1.08);
+}
+
+/* Premium Dynamic Interactive Ellipse Shadow */
+.card-ellipse-shadow {
+  width: 55%;
+  height: 10px;
+  background: rgba(34, 197, 94, 0.08);
+  border-radius: 50%;
+  margin: 16px auto 0;
+  filter: blur(6px);
+  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
+              filter 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
+              opacity 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* Shadow scales down and blurs more when flipped (card lifts) */
+.flip-card-container.flipped + .card-ellipse-shadow {
+  transform: scale(0.8) translateY(4px);
+  filter: blur(8px);
+  opacity: 0.65;
+}
+
+/* Shadow scales down and shifts lower when hovered (card lifts higher) */
+.flip-card-container:hover + .card-ellipse-shadow {
+  transform: scale(0.85) translateY(8px);
+  filter: blur(9px);
+  opacity: 0.55;
+}
+
+/* Combined Flipped + Hover State Shadow */
+.flip-card-container.flipped:hover + .card-ellipse-shadow {
+  transform: scale(0.7) translateY(12px);
+  filter: blur(10px);
+  opacity: 0.45;
+}

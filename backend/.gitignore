@@ -1,0 +1,65 @@
+# ==========================================
+# Backend: Python (FastAPI) & SQLAlchemy
+# ==========================================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environments & virtual environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+bin/
+include/
+lib/
+lib64/
+share/
+pyvenv.cfg
+
+# SQLite database files (local development databases)
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite3-journal
+
+# Serialized data / Machine Learning models
+*.pkl
+*.pickle
+*.joblib
+*.h5
+*.pb
+*.onnx
+
+# Application debug & system logs
+logs/
+*.log
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Testing & Coverage reports
+.pytest_cache/
+.coverage
+.coverage.*
+.cache/
+htmlcov/
+coverage.xml
+*.cover
+.hypothesis/
+
+# Type checking caches
+.mypy_cache/
+.pyre/
+.pytype/
+
+# IDE files (VS Code, PyCharm, system files)
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
