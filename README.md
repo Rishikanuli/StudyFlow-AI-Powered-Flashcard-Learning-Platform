@@ -1,8 +1,7 @@
 <div align="center">
 
-  <img src="assets/logo.png" alt="StudyFlow Logo" width="120" height="120" />
-
   # 🌟 StudyFlow – AI-Powered Flashcard Learning Platform
+
 
   **Master Any Subject 10x Faster with Level-Calibrated AI Flashcards & Active Recall**
 
@@ -20,10 +19,10 @@
 
 ---
 
-## 🖼️ Hero Banner
+## 🖼️ Application Preview
 
 <div align="center">
-  <img src="assets/banner.png" alt="StudyFlow Hero Banner" width="100%" />
+  <img src="screenshots/dashboard.png" alt="StudyFlow Application Preview" width="100%" />
 </div>
 
 ---
@@ -99,65 +98,55 @@ StudyFlow provides a unified, full-stack, AI-powered ecosystem where users can:
 
 ## 3. Screenshots & UI Demonstration
 
-### 🏠 Home Page
-![Home Page](screenshots/home.png)
-*Landing view providing an overview of StudyFlow's capabilities and navigation pathways.*
+### 🔑 Sign In Screen
+![Sign In](screenshots/login.png)
+*Glassmorphic user authentication portal supporting secure JWT token issuing and stateful error feedback.*
 
 ---
 
-### 🔑 Login Page
-![Login](screenshots/login.png)
-*Secure login portal with JWT Bearer token retrieval and stateful error feedback.*
+### 📝 Create Account Screen
+![Create Account](screenshots/register.png)
+*User registration interface with client-side password length validation and auto-login redirection.*
 
 ---
 
-### 📝 Register Page
-![Register](screenshots/register.png)
-*User registration form with instant client-side password length validation and auto-login.*
+### 📈 Study Space Dashboard
+![Study Space Dashboard](screenshots/dashboard.png)
+*Central user dashboard displaying active study decks (JavaScript, HTML, Python), total card counters, sort controls, and deck creation workspace.*
 
 ---
 
-### 📈 User Dashboard
-![Dashboard](screenshots/dashboard.png)
-*Central dashboard displaying active study decks, total card counts, search filters, and sorting controls.*
+### 📚 Deck Management Workspace
+![Deck Management Workspace](screenshots/deck-details.png)
+*Detailed deck management view for active card decks, including manual card creation forms and study entry controls.*
 
 ---
 
-### 🤖 AI Flashcard Generator
-![AI Flashcard Generator](screenshots/ai-generator.png)
-*Modal interface to input topic prompts, select card counts (1-15), and set audience level calibration.*
+### 🤖 AI Card Generator Engine & Difficulty Tags
+![AI Card Generator](screenshots/ai-generator.png)
+*Integrated AI generation panel calibrating topics, audience levels (School, Undergrad, Professional), and difficulty tags (Easy, Medium, Hard).*
 
 ---
 
-### 📚 Deck Details
-![Deck Details](screenshots/deck-details.png)
-*Comprehensive deck management page supporting manual card creation, AI generation, and card deletion.*
+### 🧠 Interactive 3D Study Room (Question Front)
+![Study Room Question Front](screenshots/study-front.png)
+*3D card flip study room presenting question prompts with difficulty tags and recall level rating controls (Hard, Medium, Easy).*
 
 ---
 
-### 🧠 Interactive Study Mode
-![Study Mode](screenshots/study-mode.png)
-*3D flip-card study room with active recall confidence buttons (Easy, Medium, Hard) and progress tracking.*
+### 💡 Interactive 3D Study Room (Answer Back Flipped)
+![Study Room Answer Back Flipped](screenshots/study-back.png)
+*Revealed flashcard answer view featuring interactive confidence recall feedback.*
 
 ---
 
-### 📱 Responsive Mobile View
-![Mobile View](screenshots/mobile-view.png)
-*Mobile-optimized layout ensuring seamless study sessions across smartphones and tablets.*
+### 🏆 Session Summary & Mastery Analytics
+![Session Mastered Summary](screenshots/session-summary.png)
+*Session completion modal displaying studied card counts, recall confidence distribution breakdown, and reattempt controls.*
 
 ---
 
-### 🗄️ Database Schema Diagram
-![Database Schema](screenshots/database-schema.png)
-*Entity relationship diagram illustrating Users, Decks, and Flashcards tables with cascade rules.*
 
----
-
-### 📑 OpenAPI Swagger Documentation
-![Swagger API Docs](screenshots/swagger.png)
-*Interactive FastAPI Swagger UI available at `/docs` for API endpoint testing.*
-
----
 
 ## 4. Folder Structure
 
@@ -207,24 +196,17 @@ StudyFlow/
 │   ├── .gitignore
 │   ├── index.html               # Entry HTML template
 │   ├── package.json             # Node dependencies and scripts
-│   └── vite.config.js           # Vite server configuration
 │
-├── assets/                      # Repository brand assets
-│   ├── README.md
-│   ├── logo.png
-│   └── banner.png
 ├── screenshots/                 # Documentation screenshots
 │   ├── README.md
-│   ├── home.png
 │   ├── login.png
 │   ├── register.png
 │   ├── dashboard.png
-│   ├── ai-generator.png
 │   ├── deck-details.png
-│   ├── study-mode.png
-│   ├── mobile-view.png
-│   ├── database-schema.png
-│   └── swagger.png
+│   ├── ai-generator.png
+│   ├── study-front.png
+│   ├── study-back.png
+│   └── session-summary.png
 ├── .gitignore
 ├── LICENSE                      # MIT License file
 └── README.md                    # Verified technical documentation
@@ -532,20 +514,6 @@ Contributions are welcome! Follow these steps to contribute:
 Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for details.
 
 ---
-
-## 17. Author & Contact
-
-**Developer Name** - *Full-Stack Engineer*
-
-- 🐙 **GitHub:** [@Rishikanuli](https://github.com/Rishikanuli)
-- 💼 **LinkedIn:** [Connect on LinkedIn](https://linkedin.com)
-- 🌐 **Portfolio:** [Visit Portfolio](https://portfolio-website.com)
-
----
-
-## 18. Support & Star Section
-
-If you find **StudyFlow** helpful, please give this repository a ⭐ **Star**!
 
 <div align="center">
 
